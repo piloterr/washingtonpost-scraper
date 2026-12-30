@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Washington Post Scraper API by Piloterr – scrape The Washington Post data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=washingtonpost-scraper"><img src="images/banner.png" alt="The Washington Post Scraper API by Piloterr – scrape The Washington Post data as JSON" width="100%"></a>
 </p>
 
 # The Washington Post Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Washington Post Scraper API** lets you extract public data from The Washington Post as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Washington Post Article API** — Read one The Washington Post story: headline, byline, timestamps, and paragraphs.
-- **The Washington Post Search API** — List The Washington Post stories from the front page, a section URL, or a keyword.
+- **The Washington Post Article API** — Get the headline, byline, dates, image and opening paragraphs of a Washington Post story from its URL, for news monitoring.
+- **The Washington Post Search API** — List story titles and links from the Washington Post front page or a section URL, or filter the front page by keyword.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Washington Post Article API](#the-washington-post-article-api) | `/v2/washingtonpost/article` | 100 | Read one The Washington Post story |
-| [The Washington Post Search API](#the-washington-post-search-api) | `/v2/washingtonpost/search` | 100 | List The Washington Post stories from the front page, a section URL, or a keyword. |
+| [The Washington Post Article API](#the-washington-post-article-api) | `/v2/washingtonpost/article` | 100 | Get the headline, byline, dates, image and opening paragraphs of a Washington Post story from its URL, for news monitoring. |
+| [The Washington Post Search API](#the-washington-post-search-api) | `/v2/washingtonpost/search` | 100 | List story titles and links from the Washington Post front page or a section URL, or filter the front page by keyword. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Washington Post Article API
 
-Read one The Washington Post story: headline, byline, timestamps, and paragraphs.
+Get the headline, byline, dates, image and opening paragraphs of a Washington Post story from its URL, for news monitoring.
 
 `GET | POST https://api.piloterr.com/v2/washingtonpost/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Washington Post story: headline, byline, timestamps, and paragraphs
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Washington Post article URL from search. |
+| `query` | string | ✅ | Full URL of a story on washingtonpost.com, such as a url returned by Washington Post Search. A path starting with a slash is also accepted. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/washingtonpost/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/",
+        "query": "https://www.washingtonpost.com/technology/2026/12/25/best-web-browser-your-needs/",
     },
     timeout=120,
 )
@@ -87,12 +87,13 @@ type TheWashingtonPostArticle = {
   authors?: string[];
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/",
+  "query": "https://www.washingtonpost.com/technology/2026/12/25/best-web-browser-your-needs/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/washingtonpost/article?${params}`, {
@@ -113,7 +114,7 @@ POST https://api.piloterr.com/v2/washingtonpost/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/"}
+{"query": "https://www.washingtonpost.com/technology/2026/12/25/best-web-browser-your-needs/"}
 ```
 </details>
 
@@ -123,18 +124,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/",
-  "title": "Schumer, who just fended off leadership challenge, won’t seek reelection in 2028",
+  "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+  "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
   "authors": [
     "example"
   ],
-  "image_url": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/SETBVQRV6JOSAU6…",
+  "image_url": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/D4PBPGSR3L7EN6OK7CXH2IVYQY…",
   "paragraphs": [
-    "“It’s time to pass the torch,” the Senate minority leader, who has been in Congress for nearly 50 years, told the New York Times in an in…",
-    "Sen. Chuck Schumer (D-New York) will not ⁠seek ​reelection ​in 2028, his office said Sunday, less than a week after he held off a challen…"
+    "NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk started work Thursday morning to remove a pump module that helps keep the…",
+    "Two astronauts are spending their Christmas weekend outside the International Space Station, making spacewalks on Thursday and Saturday t…"
   ],
-  "description": "“It’s time to pass the torch,” the Senate minority leader, who has been in Congress for nearly 50 years, told the New York Times in an in…",
-  "published_at": "2026-12-06T10:59:46.293Z"
+  "updated_at": "2026-12-24T19:00:00.595Z",
+  "description": "NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk started work Thursday morning to remove a pump module that helps keep the…",
+  "published_at": "2026-12-24T19:00:00.000Z"
 }
 ```
 
@@ -142,17 +144,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names in the byline of the story. |
+| `image_url` | string | URL of the lead image. |
+| `paragraphs` | string[] | Opening body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601, when available. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## The Washington Post Search API
 
-List The Washington Post stories from the front page, a section URL, or a keyword.
+List story titles and links from the Washington Post front page or a section URL, or filter the front page by keyword.
 
 `GET | POST https://api.piloterr.com/v2/washingtonpost/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -160,8 +163,8 @@ List The Washington Post stories from the front page, a section URL, or a keywor
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Washington Post URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword that filters the front page titles, or a washingtonpost.com page URL. Leave empty for the front page. |
+| `page` | number | — | Page number, starting at 1. Each page holds 20 cards. |
 
 ### Python example
 
@@ -174,7 +177,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/washingtonpost/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.washingtonpost.com",
+        "query": "https://www.washingtonpost.com/technology/",
     },
     timeout=120,
 )
@@ -203,7 +206,7 @@ type TheWashingtonPostSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.washingtonpost.com",
+  "query": "https://www.washingtonpost.com/technology/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/washingtonpost/search?${params}`, {
@@ -224,7 +227,7 @@ POST https://api.piloterr.com/v2/washingtonpost/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.washingtonpost.com"}
+{"query": "https://www.washingtonpost.com/technology/"}
 ```
 </details>
 
@@ -255,11 +258,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story cards, each with title, url and, when the card has one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (cards returned), total_results, total_pages and next, which is null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -293,7 +296,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Washington Post plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Washington Post plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -309,11 +312,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/washingtonpost/article` **100**, `/v2/washingtonpost/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/washingtonpost/article` **100**, `/v2/washingtonpost/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper) for plans.
 
 ### What data does the The Washington Post API return?
 
-Each endpoint returns structured JSON: **The Washington Post Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **The Washington Post Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **The Washington Post Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `updated_at`; **The Washington Post Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
 
 ### How do I paginate The Washington Post results?
 
@@ -352,20 +355,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=washingtonpost-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=washingtonpost-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=washingtonpost-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Washington Post is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Washington Post. Examples are released under the MIT license.</sub>

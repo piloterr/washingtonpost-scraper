@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/",
+  "query": "https://www.washingtonpost.com/technology/2026/12/25/best-web-browser-your-needs/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/washingtonpost/article?${params}`, {
